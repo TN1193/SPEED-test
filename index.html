@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>反応速度テスト</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <h1>反応速度テスト</h1>
+
+    <nav>
+        <button id="mode1">反応速度</button>
+        <button id="mode2">ボールクリック</button>
+    </nav>
+
+    <main>
+        <section id="reaction">
+            <p>緑色になったらクリック</p>
+            <button id="game">スタート</button>
+            <p>今回の記録：<span id="time">---</span> ms</p>
+            <p>最高記録：<span id="best">---</span> ms</p>
+            <button id="reset">リセット</button>
+        </section>
+
+        <section id="ballGame" hidden>
+            <p>ボールが消える前にクリック</p>
+
+            <div class="settings">
+                <button class="color selected" style="background:#42a5f5" aria-label="青"></button>
+                <button class="color" style="background:#66bb6a" aria-label="緑"></button>
+                <button class="color" style="background:#ef5350" aria-label="赤"></button>
+                <button class="color" style="background:#ffca28" aria-label="黄"></button>
+                <button class="color" style="background:#ab47bc" aria-label="紫"></button>
+                <button class="color" style="background:#ff9800" aria-label="オレンジ"></button>
+                <label><input type="checkbox" id="random">ランダム</label>
+            </div>
+
+            <div class="record">
+                <p>スコア：<span id="score">0</span></p>
+                <p>残り：<span id="life"><i></i><i></i><i></i></span></p>
+            </div>
+
+            <div id="area">
+                <p id="message"></p>
+            </div>
+
+            <div class="controls">
+                <button id="start">スタート</button>
+                <button id="pause" disabled>一時停止</button>
+                <button id="restart">やり直し</button>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

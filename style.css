@@ -1,0 +1,171 @@
+
+@charset "UTF-8";
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: #101722;
+    color: #e8edf5;
+    font-family: sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 50px 20px;
+}
+
+main {
+    max-width: 550px;
+    margin: 30px auto;
+}
+
+button {
+    background: #34445a;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.5;
+}
+
+nav button, .controls button {
+    margin: 5px;
+}
+
+#game, #area {
+    width: 100%;
+    height: 320px;
+    border-radius: 10px;
+}
+
+#game {
+    background: #29384b;
+    font-size: 26px;
+}
+
+#area {
+    position: relative;
+    background: #192434;
+    border: 1px solid #34445a;
+    overflow: hidden;
+}
+
+.settings, .record {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.settings {
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.record {
+    justify-content: space-between;
+}
+
+.controls {
+    margin-top: 15px;
+}
+
+.color {
+    width: 26px;
+    height: 26px;
+    padding: 0;
+}
+
+.selected {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+#life {
+    display: inline-flex;
+    width: 72px;
+    gap: 6px;
+    vertical-align: middle;
+}
+
+#life i {
+    width: 18px;
+    height: 18px;
+    border: 2px solid white;
+    flex-shrink: 0;
+}
+
+#message {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    margin: 0;
+    transform: translateY(-50%);
+    font-size: 28px;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.ball {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    padding: 0;
+    background: transparent;
+    border-radius: 50%;
+    animation: move 2s linear forwards;
+}
+
+.ball::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    background: var(--color);
+    border-radius: 50%;
+    animation: shrink 2s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes move {
+    from { transform: translate(var(--x), var(--y)); }
+    25%, 100% { transform: translate(0, 0); }
+}
+
+@keyframes shrink {
+    0%, 25% { transform: scale(1); }
+    100% { transform: scale(0); }
+}
+
+.paused .ball, .paused .ball::before {
+    animation-play-state: paused;
+    pointer-events: none;
+}
+
+#ballGame {
+    position: relative;
+}
+
+.confetti {
+    position: absolute;
+    width: 6px;
+    height: 12px;
+    pointer-events: none;
+    z-index: 2;
+    animation: burst 1.4s ease-out forwards;
+}
+
+@keyframes burst {
+    to {
+        transform: translate(var(--x), var(--y)) rotate(540deg);
+        opacity: 0;
+    }
+}
+
+footer {
+    margin-top: 40px;
+    font-size: 12px;
+    color: #738298;
+}
