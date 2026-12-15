@@ -61,7 +61,7 @@ game.onclick = () => {
 
     } else if (state === 1) {
         clearTimeout(timer);
-        game.textContent = 'フライング';
+        game.textContent = 'タイミングミス';
         game.style.background = '#a07824';
         state = 0;
 
