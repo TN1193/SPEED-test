@@ -11,12 +11,14 @@ let state = 0;
 let timer, ballTimer, startTime, gameTime;
 let best = Infinity;
 let score = 0, life = 3;
+let totalTime = 0;
 let color = colors[0].style.backgroundColor;
 let pausedAt = null;
 
 function resetBall() {
     score = 0;
     life = 3;
+    totalTime = 0;
     $('#score').textContent = score;
     $('#life').innerHTML = '<i></i>'.repeat(life);
 }
@@ -66,13 +68,13 @@ game.onclick = () => {
         state = 0;
 
     } else {
-    const result = performance.now() - startTime;
-    best = Math.min(best, result);
-    $('#time').textContent = result.toFixed(2);
-    $('#best').textContent = best.toFixed(2);
-    game.textContent = result.toFixed(2) + ' ms';
-    game.style.background = '#29384b';
-    state = 0;
+        const result = Math.round(performance.now() - startTime);
+        best = Math.min(best, result);
+        $('#time').textContent = result;
+        $('#best').textContent = best;
+        game.textContent = result + ' ms';
+        game.style.background = '#29384b';
+        state = 0;
     }
 };
 
@@ -179,8 +181,12 @@ function showBall() {
 
     area.appendChild(ball);
 
+    const appeared = Date.now() - gameTime;
+
     ball.onclick = () => {
         if (pausedAt !== null || !ball.isConnected) return;
+
+        totalTime += Date.now() - gameTime - appeared;
 
         ball.remove();
         $('#score').textContent = ++score;
@@ -196,7 +202,12 @@ function showBall() {
 
         if (life === 0) {
             stop();
-            message.textContent = ' ' + score + '点';
+
+            const average = score === 0
+                ? '---'
+                : Math.round(totalTime / score) + ' ms';
+
+            message.textContent = score + ' 点\n平均反応時間：' + average;
         }
     };
 }
