@@ -105,6 +105,8 @@ nav button, .controls button {
     margin: 0;
     transform: translateY(-50%);
     font-size: 28px;
+    white-space: pre-line;
+    line-height: 1.8;
     pointer-events: none;
     z-index: 3;
 }
